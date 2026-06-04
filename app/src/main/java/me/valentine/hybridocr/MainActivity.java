@@ -156,7 +156,6 @@ public class MainActivity extends AppCompatActivity {
     private File createImageFile() throws IOException {
         File dir = getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES);
         if (dir != null && !dir.exists()) {
-            //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
         }
         return File.createTempFile("JPEG_" + System.currentTimeMillis() + "_", ".jpg", dir);

@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- BUG 5 FIX: was <external-path> which maps to root SD card.
-         getExternalFilesDir() returns app-private external storage,
-         which requires <external-files-path>. Using the wrong tag causes
-         IllegalArgumentException: Failed to find configured root. -->
     <external-files-path name="external_files" path="." />
 </paths>

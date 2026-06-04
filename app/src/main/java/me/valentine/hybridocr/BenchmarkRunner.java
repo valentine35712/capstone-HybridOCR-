@@ -26,6 +26,7 @@ public class BenchmarkRunner implements AutoCloseable {
         }
 
         List<BenchmarkSample> samples = new ArrayList<>();
+        int skippedSamples = 0;
         for (String asset : assets) {
             if (asset.endsWith(".png") || asset.endsWith(".jpg")) {
                 String baseName = asset.substring(0, asset.lastIndexOf('.'));
@@ -39,18 +40,19 @@ public class BenchmarkRunner implements AutoCloseable {
                     samples.add(new BenchmarkSample(groundTruth, result.getText(), timeMs));
                     bitmap.recycle();
                 } catch (Exception e) {
-                    // Keep benchmark evidence reproducible by skipping malformed sample pairs.
+                    skippedSamples++;
                 }
             }
         }
 
-        return buildReport(samples);
+        return buildReport(samples, skippedSamples);
     }
 
-    private String buildReport(List<BenchmarkSample> samples) {
+    private String buildReport(List<BenchmarkSample> samples, int skippedSamples) {
         StringBuilder report = new StringBuilder();
         report.append("Device: ").append(Build.MODEL).append("\n");
-        report.append("Android: ").append(Build.VERSION.RELEASE).append("\n\n");
+        report.append("Android: ").append(Build.VERSION.RELEASE).append("\n");
+        report.append("Skipped samples: ").append(skippedSamples).append("\n\n");
 
         double totalCer = 0;
         double totalWer = 0;

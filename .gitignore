@@ -20,3 +20,5 @@ local.properties
 *.class
 __pycache__/
 .ipynb_checkpoints/
+/.idea/
+/archive/model_artifacts/*.tflite

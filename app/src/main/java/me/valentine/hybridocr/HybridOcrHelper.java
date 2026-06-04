@@ -25,8 +25,6 @@ public class HybridOcrHelper {
         void onError(String message);
     }
 
-    private static final int BLANK_INDEX = 80;
-
     private final Interpreter classifierInterpreter;
     private final Interpreter printedCrnnInterpreter;
     private final Interpreter handwrittenCrnnInterpreter;
@@ -90,9 +88,10 @@ public class HybridOcrHelper {
         latencyTracker.start("total");
 
         try {
-            // Fallback: Use the whole image as a single word box (ML Kit segmenter removed)
-            List<Rect> wordBoxes = new ArrayList<>();
-            wordBoxes.add(new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight()));
+            List<Rect> wordBoxes = ImagePreprocessor.detectWordBoxes(bitmap);
+            if (wordBoxes.isEmpty()) {
+                wordBoxes.add(new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight()));
+            }
 
             List<List<Rect>> lines = LayoutBuilder.groupIntoLines(wordBoxes);
             List<String> outputLines = new ArrayList<>();
@@ -116,7 +115,11 @@ public class HybridOcrHelper {
                         classifierInterpreter.run(classifierInput, classifierOutput);
                         boolean handwritten = classifierOutput[0][0] > 0.5f;
 
-                        if (handwritten) handwrittenCount++; else printedCount++;
+                        if (handwritten) {
+                            handwrittenCount++;
+                        } else {
+                            printedCount++;
+                        }
 
                         float[][][][] crnnInput = ImagePreprocessor.preprocessForCrnn(crop);
                         float[][][] crnnOutput = new float[1][32][81];

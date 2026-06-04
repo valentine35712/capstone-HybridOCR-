@@ -1,5 +1,10 @@
 package me.valentine.hybridocr;
+
 public class Levenshtein {
+
+    private Levenshtein() {
+    }
+
     public static int distance(String s1, String s2) {
         int len1 = s1.length();
         int len2 = s2.length();
@@ -21,10 +26,14 @@ public class Levenshtein {
         }
         return dp[len1][len2];
     }
+
     public static double cer(String predicted, String groundTruth) {
-        if (groundTruth.isEmpty()) return 0.0;
+        if (groundTruth.isEmpty()) {
+            return 0.0;
+        }
         return (double) distance(predicted, groundTruth) / groundTruth.length();
     }
+
     public static double wer(String predicted, String groundTruth) {
         String[] predWords = predicted.split("\\s+");
         String[] gtWords = groundTruth.split("\\s+");
@@ -46,7 +55,9 @@ public class Levenshtein {
                 );
             }
         }
-        if (len2 == 0) return 0.0;
+        if (len2 == 0) {
+            return 0.0;
+        }
         return (double) dp[len1][len2] / len2;
     }
 }
